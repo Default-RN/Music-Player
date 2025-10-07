@@ -1,8 +1,0 @@
-1. Create folder then pip install django.
-2. django-admin startproject MusicPlayer.
-3. django-admin startapp App.
-4.py manage.py make migrations.
-5.py manage.py migrate.
-6.py manage.py createsuperuser.
-7.superuser name is mp1 and password is avengers.
-8.for getting lyrics of the song in terminal type python test.py then it will ask you name of the song then give and get output.
