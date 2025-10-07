@@ -1,0 +1,48 @@
+<html>
+<head>
+    <title>Music Player</title>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+</head>
+<body>
+
+<div class="player-container"> <!-- flex container for desktop -->
+
+    {% for item in page_obj %}
+
+    <!-- Left: Music Player -->
+    <div class="music-player">
+        <img src="{{ item.image.url }}" alt="Cover Image" class="album-cover">
+
+        <div class="song-info">
+            <h3 class="song-artist">{{ item.artist }}</h3>
+            <h1 class="song-title">{{ item.title }}</h1>
+        </div>
+
+        <div class="controls">
+            <a href="{% if page_obj.has_previous %}?page={{ page_obj.previous_page_number }}{% endif %}">
+                <i class="fa fa-step-backward"></i>
+            </a>
+
+            <a href="{% if page_obj.has_next %}?page={{ page_obj.next_page_number }}{% endif %}">
+                <i class="fa fa-step-forward"></i>
+            </a>
+        </div>
+
+        <audio class="fc-media" id="fc-media" controls style="width: 100%;">
+            <source src="{% if item.audio_file %}{{ item.audio_file.url }}{% else %}{{ item.audio_link }}{% endif %}" type="audio/mp3">
+        </audio>
+    </div>
+
+    <!-- Right: Lyrics -->
+    <div class="right-section">
+        <div class="lyrics">
+            <p id="song-lyrics" class="song-lyrics" data-lyrics="{{ item.lyrics }}"></p>
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+body {
+    margin: 0;
+    font-family: "Raleway", sans-serif;
+    background: #111;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+.player-container {
+    display: flex;
+    gap: 20px;
+    width: 90%;
+    max-width: 1200px;
+    align-items: flex-start;
+}
+
+.music-player {
+    width: 450px;
+    min-height: 600px;
+    background: linear-gradient(to bottom, #222, #000);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.album-cover {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.song-info {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.song-title {
+    font-size: 24px;
+    margin: 5px 0;
+}
+
+.song-artist {
+    font-size: 16px;
+    color: #aaa;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.controls i {
+    font-size: 28px;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.controls i:hover {
+    transform: scale(1.2);
+    color: #1db954;
+}
+
+.right-section {
+    flex: 1;
+    min-height: 600px;
+    background: linear-gradient(to bottom, #111, #222);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    overflow-y: auto;
+}
+
+.lyrics {
+    font-size: 18px;
+    line-height: 1.6;
+    font-family: "Sofia", sans-serif;
+    color: #88ff00;
+    text-align: left;
+}
+
+@media (max-width: 900px) {
+    .player-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .music-player, .right-section {
+        width: 90%;
+        min-height: auto;
+        margin-top: 20px;
+    }
+}
